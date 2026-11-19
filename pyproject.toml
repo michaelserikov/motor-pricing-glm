@@ -1,12 +1,13 @@
 [project]
 name = "motorpricing"
-version = "0.1.0"
+version = "0.2.0"
 description = "Motor third-party liability pricing on open data: Poisson and gamma GLMs against gradient boosting, a GPD large-claim load and a 1-in-200 premium risk check"
 requires-python = ">=3.11"
 dependencies = ["pandas>=2.2", "numpy>=2.0", "scipy>=1.13", "scikit-learn>=1.5", "matplotlib>=3.9"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+cann = ["torch>=2.2"]
 
 [build-system]
 requires = ["setuptools>=68"]

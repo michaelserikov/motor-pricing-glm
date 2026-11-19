@@ -1,0 +1,6 @@
+model,poisson_deviance,d2,gini,predicted_claims
+Portfolio mean,0.63060,0.00000,0.00339,7200.78920
+Poisson GLM,0.59901,0.05009,0.27884,7177.64941
+Gradient boosting,0.57674,0.08542,0.33888,7179.96654
+"Plain network, ensemble of 5",0.58577,0.07109,0.31087,7224.23249
+"CANN, ensemble of 5",0.58761,0.06818,0.30455,7274.82927

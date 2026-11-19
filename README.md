@@ -11,6 +11,21 @@ How much better does gradient boosting price motor third-party liability than a 
 - Without a per-claim excess-of-loss cover the 1-in-200 aggregate has no stable value (6 to 8 times the expected claims in three simulations). With a retention of 250,000 EUR, process risk alone needs capital of 17% of the expected claims at the 1-in-200 level, 22% with a 5% systematic variation of the claim frequency from year to year and 33% with 10%. The standard formula for this line, 3 x 8% of premium volume (10% gross, times 80% for non-proportional reinsurance), lies in that range: its calibration includes parameter and cycle risk that a single-year Poisson model leaves out.
 - One large claim moves the total: the test set has 25% less in claim amounts than the 80% training set predicts for it (9.4 against 12.6 million EUR), because the largest claims fell into the training set.
 
+## v0.2: combined actuarial neural network (CANN)
+
+`src/motorpricing/cann.py`, `python -m motorpricing.cann_run` (PyTorch, CPU). The network corrects the Poisson GLM instead of replacing it: expected claims = exposure x exp(GLM linear predictor + network), with embeddings for the four categorical features, two hidden layers (20 and 10 units), a last layer that starts at zero (so training starts at the GLM), Poisson deviance with exposure as offset, early stopping on 15% of the training policies. Same split as above; five seeds, predictions averaged (`results/cann_*.csv`).
+
+| Model | Poisson deviance | Explained deviance | Gini | Predicted claims (observed 7,284) |
+|---|---|---|---|---|
+| Poisson GLM | 0.599 | 5.0% | 0.279 | 7,178 |
+| CANN, ensemble of 5 | 0.588 | 6.8% | 0.305 | 7,275 |
+| Plain network of the same size, ensemble of 5 | 0.586 | 7.1% | 0.311 | 7,224 |
+| Gradient boosting | 0.577 | 8.5% | 0.339 | 7,180 |
+
+- The correction helps: the CANN lifts the GLM Gini from 0.279 to 0.305 and explains 1.8 points more deviance, on every seed (single-seed Gini 0.299 to 0.304).
+- It does not reach gradient boosting (0.339), and the plain network without the GLM skip is as good as the CANN (0.311 against 0.305; single seeds 0.302 to 0.311 against 0.299 to 0.304). With 540,000 policies and small networks the skip connection gives no gain in accuracy here; its value is that the starting point is the tariff and the correction can be inspected.
+- Single networks vary by about 0.002 to 0.004 in Gini between seeds, so differences below that are not meaningful. No bias correction was applied: the predicted total of the CANN (7,275) is 0.6% above the GLM.
+
 ## Results
 
 ![Concentration and calibration](figures/lorenz_calibration.png)
