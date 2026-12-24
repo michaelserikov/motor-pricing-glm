@@ -96,3 +96,5 @@ pytest                            # offline tests on synthetic data
 
 - Noll, A., Salzmann, R. and Wüthrich, M. V. (2018): Case Study: French Motor Third-Party Liability Claims. SSRN 3164764. https://doi.org/10.2139/ssrn.3164764
 - Commission Delegated Regulation (EU) 2015/35 (Solvency II), Annex II and Article 117. https://eur-lex.europa.eu/eli/reg_del/2015/35/oj
+
+Code: MIT licence. Data keep the licences of their sources.
